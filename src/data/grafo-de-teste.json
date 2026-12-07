@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Local A (teste)",
+      "kind": "entrance",
+      "x": 100,
+      "y": 350
+    },
+    {
+      "id": "B",
+      "label": "Local B (teste)",
+      "kind": "building",
+      "x": 300,
+      "y": 180
+    },
+    {
+      "id": "C",
+      "label": "Local C (teste)",
+      "kind": "building",
+      "x": 650,
+      "y": 180
+    },
+    {
+      "id": "D",
+      "label": "Local D (teste)",
+      "kind": "building",
+      "x": 300,
+      "y": 520
+    },
+    {
+      "id": "E",
+      "label": "Local E (teste)",
+      "kind": "building",
+      "x": 650,
+      "y": 520
+    },
+    {
+      "id": "F",
+      "label": "Local F (teste)",
+      "kind": "building",
+      "x": 900,
+      "y": 350
+    }
+  ],
+  "edges": [
+    {
+      "id": "AB",
+      "source": "A",
+      "target": "B"
+    },
+    {
+      "id": "AD",
+      "source": "A",
+      "target": "D"
+    },
+    {
+      "id": "BC",
+      "source": "B",
+      "target": "C"
+    },
+    {
+      "id": "DE",
+      "source": "D",
+      "target": "E"
+    },
+    {
+      "id": "CF",
+      "source": "C",
+      "target": "F"
+    },
+    {
+      "id": "EF",
+      "source": "E",
+      "target": "F"
+    }
+  ]
+}
