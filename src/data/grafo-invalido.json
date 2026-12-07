@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    { "id": "A", "label": "Local A (inválido)", "kind": "building", "x": 200, "y": 350 },
+    { "id": "B", "label": "Local B (inválido)", "kind": "building", "x": 800, "y": 350 }
+  ],
+  "edges": [
+    { "id": "AB", "source": "A", "target": "B" },
+    { "id": "AX", "source": "A", "target": "X" }
+  ]
+}

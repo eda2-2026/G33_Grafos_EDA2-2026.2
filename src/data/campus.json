@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    { "id": "containers", "label": "Containers", "kind": "building", "x": 588, "y": 435 },
+    { "id": "entrada_rotatoria", "label": "Entrada da rotatória", "kind": "entrance", "x": 862, "y": 64 },
+    { "id": "entrada_sudoeste", "label": "Entrada inferior esquerda", "kind": "entrance", "x": 78, "y": 531 },
+    { "id": "estac_principal", "label": "Estacionamento principal", "kind": "entrance", "x": 785, "y": 186 },
+    { "id": "estac_quadra", "label": "Estacionamento da quadra", "kind": "entrance", "x": 889, "y": 430 },
+    { "id": "labs", "label": "Bloco de laboratórios", "kind": "building", "x": 691, "y": 514 },
+    { "id": "quadra", "label": "Quadra poliesportiva", "kind": "building", "x": 778, "y": 436 },
+    { "id": "ru", "label": "Restaurante Universitário (RU)", "kind": "building", "x": 702, "y": 389 },
+    { "id": "uac", "label": "UAC — Unidade Acadêmica", "kind": "building", "x": 612, "y": 346 },
+    { "id": "ued", "label": "UED — Unidade de Ensino e Docência", "kind": "building", "x": 439, "y": 393 },
+    { "id": "vagas_ued", "label": "Vagas da UED", "kind": "entrance", "x": 307, "y": 333 }
+  ],
+  "edges": [
+    { "id": "containers__entrada_sudoeste", "source": "containers", "target": "entrada_sudoeste", "via": [{ "x": 520, "y": 470 }, { "x": 251, "y": 502 }] },
+    { "id": "containers__labs", "source": "containers", "target": "labs", "via": [{ "x": 640, "y": 478 }] },
+    { "id": "containers__uac", "source": "containers", "target": "uac", "via": [{ "x": 585, "y": 372 }] },
+    { "id": "entrada_rotatoria__estac_principal", "source": "entrada_rotatoria", "target": "estac_principal" },
+    { "id": "entrada_sudoeste__vagas_ued", "source": "entrada_sudoeste", "target": "vagas_ued" },
+    { "id": "estac_principal__estac_quadra", "source": "estac_principal", "target": "estac_quadra" },
+    { "id": "estac_principal__uac", "source": "estac_principal", "target": "uac", "via": [{ "x": 705, "y": 290 }, { "x": 645, "y": 342 }] },
+    { "id": "estac_quadra__quadra", "source": "estac_quadra", "target": "quadra" },
+    { "id": "labs__quadra", "source": "labs", "target": "quadra" },
+    { "id": "quadra__ru", "source": "quadra", "target": "ru", "via": [{ "x": 745, "y": 420 }] },
+    { "id": "ru__uac", "source": "ru", "target": "uac", "via": [{ "x": 660, "y": 352 }] },
+    { "id": "uac__ued", "source": "uac", "target": "ued" },
+    { "id": "uac__vagas_ued", "source": "uac", "target": "vagas_ued", "via": [{ "x": 575, "y": 337 }, { "x": 468, "y": 237 }, { "x": 424, "y": 275 }] },
+    { "id": "ued__vagas_ued", "source": "ued", "target": "vagas_ued" }
+  ]
+}
