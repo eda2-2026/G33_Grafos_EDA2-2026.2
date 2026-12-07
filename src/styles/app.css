@@ -1,0 +1,240 @@
+/* Direção visual provisória (SPEC-P1-03): sinalização de campus — fundo claro,
+   texto escuro, verde e azul como destaques. Será refinada com as skills. */
+
+:root {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --surface-2: #eef2ec;
+  --border: #d6ddd3;
+  --text: #17261e;
+  --text-2: #4b5c52;
+  --green: #1f6f4a;
+  --green-soft: #e3f1e8;
+  --blue: #1d5fa8;
+  --blue-soft: #e4eef9;
+  --red: #b3261e;
+  --red-soft: #fbe9e7;
+  --amber: #8a5a00;
+  --amber-soft: #fff4dc;
+  --focus: #1d5fa8;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(23, 38, 30, 0.06), 0 2px 8px rgba(23, 38, 30, 0.05);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+h1, h2, h3, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Estrutura ---------- */
+.app { max-width: 1440px; margin: 0 auto; padding: 16px 20px 28px; }
+
+.header { display: flex; align-items: center; gap: 12px; padding: 4px 0 16px; }
+.header h1 { font-size: 1.35rem; letter-spacing: -0.01em; }
+.header__sub { color: var(--text-2); font-size: 0.92rem; }
+.brand-bg { fill: var(--green); }
+.brand-lines { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+.brand-dot { fill: #fff; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.map-area, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.map-area { padding: 12px; min-width: 0; }
+.panel { padding: 16px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }
+
+@media (max-width: 900px) {
+  .app { padding: 12px 12px 24px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+  .header h1 { font-size: 1.2rem; }
+}
+
+/* ---------- Mapa ---------- */
+.map { position: relative; }
+.map__toolbar { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 8px; }
+.map__toolbar button {
+  min-width: 40px; min-height: 40px; padding: 0 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  cursor: pointer; font-weight: 600;
+}
+.map__toolbar button:hover:not(:disabled) { background: var(--surface-2); }
+.map__toolbar button:disabled { opacity: 0.45; cursor: default; }
+
+.map__svg {
+  display: block; width: 100%; height: auto; aspect-ratio: 1000 / 700;
+  border-radius: 8px; background: #f8faf6; touch-action: manipulation; user-select: none;
+}
+.map__svg--pannable { cursor: grab; touch-action: none; }
+.map__svg--pannable:active { cursor: grabbing; }
+.map__bg { fill: #f8faf6; }
+
+.decor { stroke-width: 1.5; }
+.decor--campus { fill: #ebf0e4; stroke: #cfd8c6; }
+.decor--road { fill: #d3d7da; stroke: none; }
+.decor--parking { fill: #e1edf0; stroke: #b9ccd2; }
+.decor--building { fill: #d4dbd5; stroke: #aab5ad; }
+.decor--court { fill: #f2dfdd; stroke: #d1aaa5; }
+.decor--small { fill: #dfe6d6; stroke: #b9c4ae; }
+.decor__road-label { fill: #6c7780; font-size: 18px; font-weight: 700; letter-spacing: 0.08em; }
+.map__hatch { stroke: #c9d1c4; stroke-width: 2; }
+
+.edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.edge--base { stroke: #5d7468; stroke-width: 4; }
+.edge--blocked { stroke: var(--red); stroke-width: 4; stroke-dasharray: 9 8; }
+.edge--route-halo { stroke: #fff; stroke-width: 13; }
+.edge--route { stroke: var(--blue); stroke-width: 8; }
+.edge--hit { stroke: transparent; stroke-width: 18; cursor: pointer; pointer-events: stroke; }
+.edge--hit:hover { stroke: rgba(29, 95, 168, 0.12); }
+
+.blocked-mark circle { fill: #fff; stroke: var(--red); stroke-width: 2.5; }
+.blocked-mark path { stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; }
+
+.node__hit { fill: transparent; }
+.node--clickable { cursor: pointer; }
+.node__shape { fill: #fff; stroke: var(--text); stroke-width: 3; }
+.node--entrance .node__shape { stroke: var(--green); }
+.node--reachable .node__shape { fill: var(--green); stroke: var(--green); }
+.node--unreachable .node__shape { fill: #e6e8e6; stroke: #7a837d; stroke-dasharray: 4 3; }
+.node__check { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.node__cross { stroke: #5c645f; stroke-width: 2.5; stroke-linecap: round; }
+.node__label {
+  font-size: 17px; font-weight: 650; fill: var(--text);
+  paint-order: stroke; stroke: #f8faf6; stroke-width: 5px; stroke-linejoin: round;
+}
+.node--clickable:hover .node__shape { stroke-width: 4; }
+
+.marker path { stroke: #fff; stroke-width: 2; }
+.marker text { fill: #fff; font-size: 12px; font-weight: 800; }
+.marker--origin path { fill: var(--green); }
+.marker--dest path { fill: var(--blue); }
+
+/* ---------- Legenda e aviso ---------- */
+.legend {
+  list-style: none; margin: 12px 0 0; padding: 10px 12px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  background: var(--surface-2); border-radius: 8px; font-size: 0.86rem; color: var(--text-2);
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+.lg-base { stroke: #5d7468; stroke-width: 4; stroke-linecap: round; }
+.lg-blocked { stroke: var(--red); stroke-width: 4; stroke-dasharray: 6 5; }
+.lg-x { fill: var(--red); font-size: 13px; font-weight: 800; }
+.lg-route { stroke: var(--blue); stroke-width: 6; stroke-linecap: round; }
+.lg-node { fill: #fff; stroke: var(--text); stroke-width: 2.5; }
+.lg-node--ok { fill: var(--green); stroke: var(--green); }
+.lg-node--no { fill: #e6e8e6; stroke: #7a837d; stroke-dasharray: 3 2; }
+.lg-check { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.lg-cross { stroke: #5c645f; stroke-width: 2; stroke-linecap: round; }
+.lg-pin {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  color: #fff; font-size: 0.72rem; font-weight: 800; margin-left: 4px;
+}
+.lg-pin--o { background: var(--green); }
+.lg-pin--d { background: var(--blue); margin-left: 10px; }
+
+.disclaimer { margin-top: 10px; font-size: 0.82rem; color: var(--text-2); }
+
+/* ---------- Painel ---------- */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 9px; }
+.tabs__tab {
+  min-height: 42px; border: 0; border-radius: 7px; background: transparent;
+  font-weight: 600; color: var(--text-2); cursor: pointer;
+}
+.tabs__tab[aria-selected='true'] { background: var(--surface); color: var(--green); box-shadow: var(--shadow); }
+
+.section { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.section__intro { font-size: 0.88rem; color: var(--text-2); }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 0.85rem; font-weight: 600; }
+.field select {
+  min-height: 44px; padding: 0 10px; border: 1px solid #b9c4bc; border-radius: 8px; background: #fff;
+}
+.field select:disabled { background: var(--surface-2); }
+
+.btn {
+  min-height: 44px; padding: 0 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid #b9c4bc; background: var(--surface); font-weight: 600;
+}
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn--primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn--primary:hover:not(:disabled) { background: #185c3d; }
+
+.result { min-height: 24px; }
+.msg { padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
+.msg--muted { background: var(--surface-2); color: var(--text-2); }
+.msg--ok { background: var(--blue-soft); color: #123f70; }
+.msg--warn { background: var(--amber-soft); color: var(--amber); }
+.msg--error { background: var(--red-soft); color: #7d1a14; }
+.msg--block ul { margin: 8px 0; padding-left: 20px; }
+
+.route-list { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.route-list li {
+  counter-increment: step; position: relative; padding: 6px 0 6px 36px; font-size: 0.92rem;
+}
+.route-list li::before {
+  content: counter(step); position: absolute; left: 0; top: 4px;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 700;
+}
+.route-list li:not(:last-child)::after {
+  content: ''; position: absolute; left: 11px; top: 28px; bottom: -6px; width: 2px; background: #a9c2e2;
+}
+
+.reach-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.reach-lists ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; }
+.reach-title { font-size: 0.88rem; }
+.reach-title--ok { color: var(--green); }
+.reach-title--no { color: #5c645f; }
+@media (max-width: 420px) { .reach-lists { grid-template-columns: 1fr; } }
+
+.edu { font-size: 0.84rem; color: var(--text-2); border-top: 1px dashed var(--border); padding-top: 10px; }
+.edu summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.edu p { margin-top: 6px; }
+
+.panel-block { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel-block__head { display: flex; justify-content: space-between; align-items: center; }
+.panel-block h2 { font-size: 1rem; }
+.pill { font-size: 0.78rem; background: var(--surface-2); padding: 2px 10px; border-radius: 999px; color: var(--text-2); }
+
+.block-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow: auto; }
+.check {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px;
+  border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+}
+.check:hover { background: var(--surface-2); }
+.check input { width: 18px; height: 18px; accent-color: var(--red); flex: none; }
+.check--on { background: var(--red-soft); }
+.check--on span { text-decoration: line-through; text-decoration-color: var(--red); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs__tab, .btn, .check { transition: background-color 120ms ease; }
+}
+
+/* Em telas estreitas o SVG encolhe ~3×: rótulos maiores para continuarem legíveis. */
+@media (max-width: 600px) {
+  .node__label { font-size: 25px; stroke-width: 7px; }
+  .map__toolbar button { min-height: 44px; }
+}
